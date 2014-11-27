@@ -82,6 +82,7 @@ Setup the JNDI datasource,
     </New>
 </Configure>
 ```
+
 2. Add the following to web.xml
 ```xml
 <resource-ref>
