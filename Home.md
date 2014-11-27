@@ -35,11 +35,11 @@ inTransaction {
   //uncomment following 2 lines to drop schema and create a new one.
   //if you run the application for the first you want to create the schema by uncommenting these lines,
   //after that comment them so the schema is drop and created again.
-  /*Bookstore.drop
-  Bookstore.create*/
+  DemoSchema.drop
+  DemoSchema.create
 
   //this statement prints the schema
-  Bookstore printDdl
+  DemoSchema printDdl
 }
 
 //All Squeryl queries need to run in the context of a transaction
@@ -68,9 +68,9 @@ Setup the JNDI datasource,
 ```xml
 <!DOCTYPE Configure PUBLIC "-//Jetty//Configure//EN" "http://www.eclipse.org/jetty/configure.dtd">
 <Configure class="org.eclipse.jetty.webapp.WebAppContext">
-    <New id="bookstoredb" class="org.eclipse.jetty.plus.jndi.Resource">
+    <New id="demodb" class="org.eclipse.jetty.plus.jndi.Resource">
         <Arg></Arg>
-        <Arg>jdbc/bookstoredb</Arg>
+        <Arg>jdbc/demodb</Arg>
         <Arg>
             <New class="org.h2.jdbcx.JdbcDataSource">
                 <!--Set name="driverClass">org.h2.Driver</Set-->
@@ -86,7 +86,7 @@ Setup the JNDI datasource,
 ```xml
 <resource-ref>
   <description>My DataSource Reference</description>
-  <res-ref-name>jdbc/bookstoredb</res-ref-name>
+  <res-ref-name>jdbc/demodb</res-ref-name>
   <res-type>javax.sql.DataSource</res-type>
   <res-auth>Container</res-auth>
 </resource-ref>
@@ -96,5 +96,3 @@ Setup the JNDI datasource,
 ```Scala
 env in Compile := Some(file("./src/main/webapp/WEB-INF/jetty-env.xml") asFile)
 ```
-
-That's it we are done with the configuration. Next we will look at the data models, snippets and views.
