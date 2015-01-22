@@ -97,3 +97,5 @@ Setup the JNDI datasource,
 ```Scala
 env in Compile := Some(file("./src/main/webapp/WEB-INF/jetty-env.xml") asFile)
 ```
+
+Thats it. Configuration is done.
