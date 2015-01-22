@@ -64,7 +64,7 @@ S.addAround(new LoanWrapper {
 
 Setup the JNDI datasource,
 
-1. Create a jetty-env.xml in WEB-INF containing the following,
+* Create a jetty-env.xml in WEB-INF containing the following,
 ```xml
 <!DOCTYPE Configure PUBLIC "-//Jetty//Configure//EN" "http://www.eclipse.org/jetty/configure.dtd">
 <Configure class="org.eclipse.jetty.webapp.WebAppContext">
@@ -83,7 +83,7 @@ Setup the JNDI datasource,
 </Configure>
 ```
 
-2. Add the following to web.xml
+* Add the following to web.xml
 ```xml
 <resource-ref>
   <description>My DataSource Reference</description>
@@ -93,7 +93,7 @@ Setup the JNDI datasource,
 </resource-ref>
 ```
 
-3. Add the following line to build.sbt to make jetty-env accessible to jetty.
+* Add the following line to build.sbt to make jetty-env accessible to jetty.
 ```Scala
 env in Compile := Some(file("./src/main/webapp/WEB-INF/jetty-env.xml") asFile)
 ```
